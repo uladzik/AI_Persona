@@ -1,11 +1,12 @@
 // Puts the chosen face into test scenes on each candidate pipeline.
-// Usage: pnpm scenes [--only=<pipeline id>] [--scene=<n>] <face.jpg> [more reference images...]
+// Usage: pnpm scenes [--only=<pipeline id>] [--scene=<n>] [--bg=<real place photo>] <face.jpg> [more references...]
 import { describePersona, loadPersona } from "./lib/canon.js";
 import { budgetLine, generate, uploadLocal } from "./lib/fal.js";
 
 interface Scene {
   action: string;
   face: string;
+  place?: string; // only used when no real place photo is given with --bg
 }
 
 // The reference is a still portrait; each scene states how her face reacts, so the portrait's pose is not copied.
@@ -27,11 +28,13 @@ const SCENES: Scene[] = [
       "feet fully inside the frame, sand with footprints visible below her feet, small gap above her head. Relaxed " +
       "asymmetric pose: weight on one leg, body turned three-quarters to the camera, one hand holding a water bottle, " +
       "the other pulling out an earphone, glancing to the side. Realistic adult proportions. Slim, lean legs with " +
-      "natural shape, not muscular, not thick; lightly toned arms. Grey tank top, black running shorts, running shoes " +
-      "lying on the sand next to her. Behind her: flat sea, a few small distant people, a beach umbrella, plain hazy " +
-      "sky. Plain midday daylight from above, no golden hour, no rim light. Photographed by a friend 3 metres away " +
-      "with the phone's main 1x camera, not a selfie",
+      "natural shape, not muscular, not thick; lightly toned arms. Grey tank top, plain black running shorts, plain " +
+      "unbranded running shoes lying on the sand next to her. Photographed by a friend 3 metres away with the phone's " +
+      "main 1x camera, not a selfie",
     face: "catching her breath, soft half smile, light sweat",
+    place:
+      "Behind her: flat sea, a few small distant people, a beach umbrella, plain hazy sky. Plain midday daylight " +
+      "from above, no golden hour, no rim light",
   },
 ];
 
@@ -41,28 +44,42 @@ const REALISM =
   "is as sharp and detailed as she is, no bokeh, no background blur, no cinematic colour grading, slightly flat colours.";
 
 const SEEDREAM = { endpoint: "fal-ai/bytedance/seedream/v4.5/edit", usd: 0.04, size: { image_size: "portrait_4_3" } };
-const NANOBANANA = { endpoint: "fal-ai/nano-banana-2/edit", usd: 0.08, size: { aspect_ratio: "3:4" } };
+// 1K output (~1 MP) smears background detail; 2K is billed at 1.5x the $0.08 base rate.
+const NANOBANANA = { endpoint: "fal-ai/nano-banana-2/edit", usd: 0.12, size: { aspect_ratio: "3:4", resolution: "2K" } };
 const FLUX = { endpoint: "fal-ai/flux-2-pro", usd: 0.03, size: { image_size: "portrait_4_3" } }; // $0.03/MP, ≈1 MP
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const only = flag("only");
 const sceneNo = flag("scene");
+const bg = flag("bg");
 const refs = args.filter((a) => !a.startsWith("--"));
 if (refs.length === 0) throw new Error("Pass at least one reference image path");
 
 const imageUrls = await Promise.all(refs.map(uploadLocal));
+// A real photo of the place: generated backgrounds come out soft no matter what the prompt says.
+const bgUrl = bg ? await uploadLocal(bg) : undefined;
 const look = describePersona(loadPersona());
 const outDir = `output/scenes-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}`;
 
+const IDENTITY = "keep her identity (face shape, eye colour, freckle pattern, haircut), but not the portrait's pose or expression.";
+
 const editPrompt = (s: Scene) =>
-  "The same woman as in the reference image: keep her identity (face shape, eye colour, freckle pattern, haircut), " +
-  `but not the portrait's pose or expression. ${look} Scene: ${s.action}. Her face: ${s.face}. ${REALISM}`;
+  bgUrl
+    ? "Image 1 is a real, unedited phone photo of a place. Add the woman from image 2 into image 1 as if she had been " +
+      `standing there when this photo was taken: ${IDENTITY} ${look} Her pose: ${s.action}. Her face: ${s.face}. ` +
+      "Keep everything else in image 1 exactly as it is: framing, horizon, sky, sand texture, footprints, and the " +
+      "sharpness, noise and colours of the background. Light her with the same sun as image 1 and add her shadow on " +
+      `the sand. ${REALISM}`
+    : `The same woman as in the reference image: ${IDENTITY} ${look} Scene: ${s.action}` +
+      `${s.place ? `. ${s.place}` : ""}. Her face: ${s.face}. ${REALISM}`;
+
+const editImages = () => (bgUrl ? [bgUrl, ...imageUrls] : imageUrls);
 
 const edit =
   (m: typeof SEEDREAM | typeof NANOBANANA) =>
   async (s: Scene, name: string): Promise<string> =>
-    (await generate(m.endpoint, { prompt: editPrompt(s), image_urls: imageUrls, ...m.size }, m.usd, outDir, name))[0];
+    (await generate(m.endpoint, { prompt: editPrompt(s), image_urls: editImages(), ...m.size }, m.usd, outDir, name))[0];
 
 // Edit models build the whole body around the face close-up (big head, pasted-on light), so the body comes
 // from a text-to-image model first and only the face is swapped in from the reference.
