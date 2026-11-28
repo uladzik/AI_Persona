@@ -23,22 +23,22 @@ const SCENES: Scene[] = [
   { action: "at home on a yoga mat stretching, morning light, casual top", face: "calm, eyes half closed, no makeup" },
   {
     action:
-      "standing on a city river embankment at sunrise after a run, full-body shot from head to toe: both feet and shoes " +
-      "fully inside the frame, a strip of empty pavement visible below her feet, small gap above her head. " +
-      "Relaxed asymmetric pose: weight on one leg, hip shifted, body turned three-quarters to the camera, one hand holding " +
-      "a water bottle, the other pulling out an earphone, glancing to the side. Realistic adult proportions, head about " +
-      "one-eighth of her height. Athletic build of a woman who runs and lifts weights, clearly not skinny: defined " +
-      "shoulders and arms, solid quads with a visible line above the knee, pronounced calf muscles, natural skin texture. Black running shorts, simple running shoes with low ankle " +
-      "socks, bare legs from ankle to thigh, no knee socks or leg warmers. Low sun behind her: warm rim light " +
-      "on hair and shoulders, front of the body in soft shade. Photographed by a friend 5 metres away, camera at waist " +
-      "height, 50mm lens, not a selfie",
+      "standing barefoot on an ordinary public sea beach at midday after a run, full-body shot from head to toe: both " +
+      "feet fully inside the frame, sand with footprints visible below her feet, small gap above her head. Relaxed " +
+      "asymmetric pose: weight on one leg, body turned three-quarters to the camera, one hand holding a water bottle, " +
+      "the other pulling out an earphone, glancing to the side. Realistic adult proportions. Slim, lean legs with " +
+      "natural shape, not muscular, not thick; lightly toned arms. Grey tank top, black running shorts, running shoes " +
+      "lying on the sand next to her. Behind her: flat sea, a few small distant people, a beach umbrella, plain hazy " +
+      "sky. Plain midday daylight from above, no golden hour, no rim light. Photographed by a friend 3 metres away " +
+      "with the phone's main 1x camera, not a selfie",
     face: "catching her breath, soft half smile, light sweat",
   },
 ];
 
 const REALISM =
   "Candid photo taken on an iPhone by a friend, unretouched skin with visible pores and uneven tone, no makeup, " +
-  "matte natural lips, slight motion blur, imperfect framing, no brand logos on clothing.";
+  "matte natural lips, imperfect framing, no brand logos on clothing. Smartphone deep depth of field: the background " +
+  "is as sharp and detailed as she is, no bokeh, no background blur, no cinematic colour grading, slightly flat colours.";
 
 const SEEDREAM = { endpoint: "fal-ai/bytedance/seedream/v4.5/edit", usd: 0.04, size: { image_size: "portrait_4_3" } };
 const NANOBANANA = { endpoint: "fal-ai/nano-banana-2/edit", usd: 0.08, size: { aspect_ratio: "3:4" } };
