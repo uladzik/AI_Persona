@@ -23,13 +23,14 @@ const SCENES: Scene[] = [
   { action: "at home on a yoga mat stretching, morning light, casual top", face: "calm, eyes half closed, no makeup" },
   {
     action:
-      "standing on a city river embankment at sunrise after a run, full-body shot from head to toe with shoes visible. " +
+      "standing on a city river embankment at sunrise after a run, full-body shot from head to toe: both feet and shoes " +
+      "fully inside the frame, a strip of empty pavement visible below her feet, small gap above her head. " +
       "Relaxed asymmetric pose: weight on one leg, hip shifted, body turned three-quarters to the camera, one hand holding " +
       "a water bottle, the other pulling out an earphone, glancing to the side. Realistic adult proportions, head about " +
-      "one-eighth of her height. Fit, sporty body of a regular runner, not skinny: toned shoulders and arms, strong thighs " +
-      "and calves with visible muscle, natural skin texture. Black running shorts, simple running shoes with low ankle " +
+      "one-eighth of her height. Athletic build of a woman who runs and lifts weights, clearly not skinny: defined " +
+      "shoulders and arms, solid quads with a visible line above the knee, pronounced calf muscles, natural skin texture. Black running shorts, simple running shoes with low ankle " +
       "socks, bare legs from ankle to thigh, no knee socks or leg warmers. Low sun behind her: warm rim light " +
-      "on hair and shoulders, front of the body in soft shade. Photographed by a friend 4 metres away, camera at waist " +
+      "on hair and shoulders, front of the body in soft shade. Photographed by a friend 5 metres away, camera at waist " +
       "height, 50mm lens, not a selfie",
     face: "catching her breath, soft half smile, light sweat",
   },
