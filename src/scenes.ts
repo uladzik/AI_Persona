@@ -36,6 +36,22 @@ const SCENES: Scene[] = [
       "Behind her: flat sea, a few small distant people, a beach umbrella, plain hazy sky. Plain midday daylight " +
       "from above, no golden hour, no rim light",
   },
+  {
+    action:
+      "cooling down on a forest trail after a trail run, standing on the gravel path, full-body shot from head to toe " +
+      "with both feet inside the frame. Weight on one leg, one hand on her hip, looking down at her sports watch on " +
+      "the other wrist. Slim, lean legs, not muscular, not thick. Grey tank top, plain black running shorts, plain " +
+      "unbranded trail shoes with dust on them. Photographed by a friend 3 metres away with the phone's main 1x camera",
+    face: "slightly out of breath, relaxed, light sweat on her forehead",
+  },
+  {
+    action:
+      "pausing on a dry mountain hiking trail, full-body shot from head to toe with both feet inside the frame, body " +
+      "turned three-quarters, looking back over her shoulder at the camera. Thumbs hooked into the straps of a small " +
+      "plain daypack. Slim, lean legs, not muscular, not thick. Grey tank top, plain black hiking shorts, plain " +
+      "unbranded hiking shoes. Photographed by a friend 3 metres away with the phone's main 1x camera",
+    face: "squinting a little in the sun, wide genuine smile, sun-flushed cheeks",
+  },
 ];
 
 const REALISM =
@@ -68,9 +84,9 @@ const editPrompt = (s: Scene) =>
   bgUrl
     ? "Image 1 is a real, unedited phone photo of a place. Add the woman from image 2 into image 1 as if she had been " +
       `standing there when this photo was taken: ${IDENTITY} ${look} Her pose: ${s.action}. Her face: ${s.face}. ` +
-      "Keep everything else in image 1 exactly as it is: framing, horizon, sky, sand texture, footprints, and the " +
-      "sharpness, noise and colours of the background. Light her with the same sun as image 1 and add her shadow on " +
-      `the sand. ${REALISM}`
+      "Keep everything else in image 1 exactly as it is: framing, horizon, sky, ground texture, and the sharpness, " +
+      "noise and colours of the background. Light her with the same sun as image 1 and add her shadow on the ground. " +
+      `Her freckles stay as dense and visible as in image 2. ${REALISM}`
     : `The same woman as in the reference image: ${IDENTITY} ${look} Scene: ${s.action}` +
       `${s.place ? `. ${s.place}` : ""}. Her face: ${s.face}. ${REALISM}`;
 
